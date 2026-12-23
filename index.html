@@ -5,10 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects — tbsolli</title>
 <meta name="description" content="Play five browser games by tbsolli or try Fjordwide, a YouTube extension for ultrawide displays.">
+<script>
+const systemDark = matchMedia('(prefers-color-scheme: dark)')
+let preference
+try { preference = localStorage.getItem('theme') } catch {}
+function setTheme(){
+  document.documentElement.dataset.theme = preference || (systemDark.matches ? 'dark' : 'light')
+}
+setTheme()
+systemDark.addEventListener('change',setTheme)
+</script>
 <style>
 *{box-sizing:border-box}
-:root{--ink:#191916;--muted:#595954;--rule:#d3d3c9;--blue:#2545db}
-body{margin:auto;width:min(90%,1240px);background:#f8f8f3;color:var(--ink);font:16px/1.5 Arial,sans-serif}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#131415;--ink:#f4f4ed;--muted:#b6b7b6;--rule:#373838;--blue:#94adff}
+#theme{width:28px;height:36px;display:grid;place-items:center}
+[data-theme="light"] .sun,[data-theme="dark"] .moon{display:none}
+:root{--paper:#f8f8f3;--ink:#191916;--muted:#595954;--rule:#d3d3c9;--blue:#2545db}
+body{margin:auto;width:min(90%,1240px);background:var(--paper);color:var(--ink);font:16px/1.5 Arial,sans-serif}
 button,a{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;text-decoration:none}
 button:hover,a:hover{color:var(--blue)}
 :focus-visible{outline:3px solid var(--blue);outline-offset:4px}
@@ -46,7 +59,7 @@ p{margin-top:10px;color:var(--muted);max-width:44ch}
 .list .meta{margin-top:0}
 .list p{max-width:none}
 footer{margin:60px 0 30px;padding-top:20px;border-top:1px solid var(--rule)}
-dialog{width:min(90%,460px);padding:30px;border:0;background:#f8f8f3;color:inherit}
+dialog{width:min(90%,460px);padding:30px;border:0;background:var(--paper);color:inherit}
 dialog::backdrop{background:#16161380}
 dialog button{float:right;font-size:26px;line-height:1}
 @media(max-width:960px){
@@ -55,7 +68,7 @@ section{grid-template-columns:repeat(2,1fr)}
 h1{width:100%}.filters{margin:0}
 }
 @media(max-width:650px){
-header{height:68px}nav{gap:15px;font-size:14px}#lang{padding-left:12px}
+header{height:68px}nav{gap:10px;font-size:14px}#lang{padding-left:12px}
 .logo{font-size:21px;gap:7px}.logo svg{width:26px}
 section{grid-template-columns:1fr;gap:36px}
 .heading{gap:20px}h1{font-size:14vw}
@@ -73,7 +86,11 @@ h2{font-size:27px}
 <nav>
 <button id="about">About</button>
 <a href="https://github.com/tbsolli">GitHub</a>
-<button id="lang" lang="nb" aria-label="Bytt til norsk">NO</button>
+<button id="theme">
+<svg class="moon" viewBox="0 0 24 24"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z" style="stroke:currentColor;stroke-width:1.8;fill:none"/></svg>
+<svg class="sun" viewBox="0 0 24 24" style="stroke:currentColor;stroke-width:1.8;fill:none"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg>
+</button>
+<button id="lang"  lang="nb" aria-label="Bytt til norsk">NO</button>
 </nav>
 </header>
 <main>
@@ -144,7 +161,19 @@ function render(){
     </article>`
   }).join('')
 }
+function themeLabel(){
+  const dark = document.documentElement.dataset.theme === 'dark'
+  $('#theme').title = $('#theme').ariaLabel = dark ? t('Use light mode','Bruk lys modus') : t('Use dark mode','Bruk mørk modus')
+}
+systemDark.addEventListener('change',themeLabel)
+$('#theme').onclick=()=>{
+  preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
+  try { localStorage.setItem('theme',preference) } catch {}
+  setTheme()
+  themeLabel()
+}
 function translate(){
+  themeLabel()
   document.documentElement.lang = t('en','nb')
   $('h1').textContent = t('Projects','Prosjekter')
   document.title = $('h1').textContent + ' — tbsolli'
