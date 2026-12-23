@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects — tbsolli</title>
+<meta name="theme-color" content="#131415">
+<meta property="og:title" content="tbsolli · Games & extensions">
+<meta property="og:description" content="Five browser games and Fjordwide, an ultrawide YouTube extension.">
+<meta property="og:image" content="https://tbsolli.github.io/covers.png">
 <meta name="description" content="Play five browser games by tbsolli or try Fjordwide, a YouTube extension for ultrawide displays.">
 <script>
 const systemDark = matchMedia('(prefers-color-scheme: dark)')
@@ -78,9 +82,54 @@ h2{font-size:27px}
 .list .art{aspect-ratio:1.2}.list h2{font-size:20px}.list p{font-size:14px}
 .list .meta{font-size:11px}.list h2 svg{width:16px}
 }
+
+:root{--card:#fff;--soft:#eeefe8;--accent:#2545db}
+:root[data-theme="dark"]{--card:#1a1c1f;--soft:#22252a;--accent:#a9bbff}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{height:76px}
+nav a,nav button{min-height:44px;display:flex;align-items:center}
+.heading{display:grid;grid-template-columns:1fr auto auto;gap:20px;margin:0 0 22px;align-items:center}
+.hero{padding:clamp(40px,7vw,96px) 0 clamp(36px,5vw,62px);max-width:780px}
+.hero h1{font-size:clamp(48px,7vw,92px);line-height:1.02;letter-spacing:-.075em}
+.hero p{max-width:48ch;font-size:clamp(17px,2vw,22px);margin-top:18px;line-height:1.55}
+#count{font-size:14px;color:var(--muted);font-weight:600;white-space:nowrap}
+.filters{margin:0;gap:4px;background:var(--soft);border-radius:12px;padding:4px}
+.filters button{padding:9px 15px;border-radius:9px;min-height:44px;font-size:14px;font-weight:600}
+.filters button[aria-pressed=true]{background:var(--card);color:var(--ink);text-decoration:none;box-shadow:0 1px 4px #0001}
+.views{gap:4px;padding:0;border:0}
+.views button{padding:10px;min-height:44px;border:1px solid transparent;border-radius:9px;align-items:center}
+.views button[aria-pressed=true]{border-color:var(--rule);background:var(--card)}
+section{gap:22px}
+article{border:1px solid var(--rule);background:var(--card);border-radius:15px;overflow:hidden;transition:border-color .18s,transform .18s;display:flex;flex-direction:column}
+article:hover{border-color:var(--accent);transform:translateY(-2px)}
+.art{border-radius:0;aspect-ratio:1.95}
+.details{padding:19px 20px 20px;display:flex;flex:1;flex-direction:column}
+.meta{margin:0 0 8px;font-size:11px;font-weight:650;color:var(--muted)}
+h2{font-size:clamp(23px,2.3vw,30px);letter-spacing:-.045em}
+h2 a:after{content:none}
+.details p{margin:8px 0 22px;max-width:none;font-size:15px;line-height:1.55}
+.actions{display:flex;align-items:center;gap:12px;margin-top:auto;flex-wrap:wrap}
+.action{background:var(--ink);color:var(--paper);font-weight:650;font-size:14px;border-radius:8px;padding:11px 15px;min-height:44px;display:inline-flex;align-items:center;gap:9px}
+.action:hover{background:var(--blue);color:var(--paper)}
+.source{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:14px;font-weight:600;min-height:44px;padding:4px}
+.source svg{width:18px}
+.list{gap:12px}
+.list article{padding:0;grid-template-columns:minmax(125px,26%) 1fr;gap:0;border:1px solid var(--rule);align-items:stretch}
+.list .art{aspect-ratio:1.95;align-self:center;margin:12px;border-radius:9px}
+.list .details{padding:18px 22px}
+.list .details p{margin-bottom:12px}
+footer{margin-top:45px}
+dialog{border:1px solid var(--rule);border-radius:16px;padding:28px}
+.skip{position:absolute;top:10px;left:10px;padding:10px;background:var(--card);transform:translateY(-200%);z-index:5}
+.skip:focus{transform:none}
+@media(max-width:960px){.heading{grid-template-columns:1fr auto auto}.hero h1{width:auto}}
+@media(max-width:650px){body{width:92%}.heading{grid-template-columns:1fr auto;gap:10px}.filters{grid-row:2;grid-column:1/-1;justify-content:space-between}.filters button{flex:1;padding:9px 10px}.views{justify-self:end}.hero{padding:44px 0 30px}.hero h1{font-size:clamp(42px,10.5vw,65px)}.hero p{font-size:17px}.details{padding:16px}.list article{grid-template-columns:26% minmax(0,1fr)}.list .art{margin:10px;align-self:start}.list .details{padding:12px 12px 12px 4px}.list h2{font-size:23px}nav{gap:8px}}
+@media(max-width:360px){nav{gap:9px}.logo{font-size:19px}#lang{padding-left:8px}.logo svg{width:20px}}
+@media(prefers-reduced-motion:reduce){*,*::after{transition:none!important;scroll-behavior:auto!important}article:hover{transform:none}}
 </style>
 </head>
 <body>
+<a class="skip" href="#projects">Skip to projects</a>
 <header>
 <a class="logo" href="./"><svg viewBox="0 0 11 9" style="fill:currentColor;stroke:none" shape-rendering="crispEdges"><path fill-rule="evenodd" d="M2 0h1v1H2zm6 0h1v1H8zM3 1h1v1H3zm4 0h1v1H7zM2 2h7v1h1v1h1v4h-1V6H9v2H8V7H3v1H2V6H1v2H0V4h1V3h1zm1 2v1h1V4zm4 0v1h1V4zM2 8h2v1H2zm5 0h2v1H7z"/></svg>tbsolli</a>
 <nav>
@@ -94,19 +143,20 @@ h2{font-size:27px}
 </nav>
 </header>
 <main>
-<div class="heading">
-<h1>Projects</h1>
-<div class="filters">
+<div class="hero"><h1>Games &amp; extensions.</h1><p>Play original browser games or try Fjordwide for a better ultrawide YouTube experience.</p></div>
+<div class="heading" id="projects">
+<div id="count" aria-live="polite"></div>
+<div class="filters" role="group" aria-label="Filter projects">
 <button aria-pressed="true">All</button>
 <button aria-pressed="false">Games</button>
 <button aria-pressed="false">Extensions</button>
 </div>
-<div class="views">
+<div class="views" role="group" aria-label="View layout">
 <button aria-label="Grid" aria-pressed="true"><svg viewBox="0 0 20 20"><path d="M1 1h8v8H1zM11 1h8v8h-8zM1 11h8v8H1zM11 11h8v8h-8z"/></svg></button>
 <button aria-label="List" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M0 2h20v2H0zM0 9h20v2H0zM0 16h20v2H0z"/></svg></button>
 </div>
 </div>
-<section aria-live="polite"></section>
+<section aria-label="Projects"></section><noscript><p>Enable JavaScript to filter projects, or browse <a href="https://github.com/tbsolli">GitHub</a>.</p></noscript>
 </main>
 <footer>© tbsolli <a href="#">Back to top</a></footer>
 <dialog><button>×</button><h2></h2><p></p></dialog>
@@ -140,6 +190,8 @@ let category = 0
 const t = (en,no) => norwegian ? no : en
 
 function render(){
+  const visible = projects.filter(([,id])=>!category || category === (id === 'fjordwide' ? 2 : 1)).length
+  $('#count').textContent = t(visible+' projects',visible+' prosjekter')
   gallery.innerHTML = projects.map(([name,id,enType,noType,enText,noText],i)=>{
     const extension = id === 'fjordwide'
     if(category && category !== (extension ? 2 : 1)) return ''
@@ -147,16 +199,14 @@ function render(){
     const repo = extension ? 'fjordwide-extension' : id
     return `<article>
       <div class="art" style="--x:${i%2*100}%;--y:${Math.floor(i/2)*50}%"></div>
-      <div>
-        <div class="meta">${t(enType,noType)}
-          <a href="https://github.com/tbsolli/${repo}" aria-label="${name} · GitHub" title="${t('Source code','Kildekode')}">
-            <svg viewBox="0 0 24 24" fill="none"><path style="fill:none;stroke:currentColor;stroke-width:2" d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>
-          </a>
-        </div>
-        <h2><a href="https://tbsolli.github.io/${id}/" target="_blank" rel="noopener" aria-label="${action} · ${name}" title="${action}">
-          ${name}<svg viewBox="0 0 24 24"><path d="M5 4h15v15h-2.5V8.3L5 20.8 3.2 19 15.7 6.5H5z"/></svg>
-        </a></h2>
+      <div class="details">
+        <div class="meta">${t(enType,noType)}</div>
+        <h2><a href="https://tbsolli.github.io/${id}/">${name}</a></h2>
         <p>${t(enText,noText)}</p>
+        <div class="actions">
+          <a class="action" href="https://tbsolli.github.io/${id}/" aria-label="${action} · ${name}">${action} <span aria-hidden="true">↗</span></a>
+          <a class="source" href="https://github.com/tbsolli/${repo}" aria-label="${name} · GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path style="fill:none;stroke:currentColor;stroke-width:2" d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>${t('Source','Kildekode')}</a>
+        </div>
       </div>
     </article>`
   }).join('')
@@ -175,8 +225,13 @@ $('#theme').onclick=()=>{
 function translate(){
   themeLabel()
   document.documentElement.lang = t('en','nb')
-  $('h1').textContent = t('Projects','Prosjekter')
-  document.title = $('h1').textContent + ' — tbsolli'
+  $('h1').textContent = t('Games & extensions.','Spill og utvidelser.')
+  $('.hero p').textContent = t('Play original browser games or try Fjordwide for a better ultrawide YouTube experience.','Spill originale nettleserspill, eller prøv Fjordwide for en bedre YouTube-opplevelse på ultrabrede skjermer.')
+  $('.skip').textContent = t('Skip to projects','Hopp til prosjekter')
+  $('.filters').ariaLabel=t('Filter projects','Filtrer prosjekter')
+  $('.views').ariaLabel=t('View layout','Visning')
+  gallery.ariaLabel=t('Projects','Prosjekter')
+  document.title = t('Projects','Prosjekter') + ' — tbsolli'
   $('#lang').textContent = t('NO','EN')
   $('#lang').lang = t('nb','en')
   $('#lang').ariaLabel = t('Bytt til norsk','Switch to English')
