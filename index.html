@@ -195,7 +195,8 @@ function render(){
   gallery.innerHTML = projects.map(([name,id,enType,noType,enText,noText],i)=>{
     const extension = id === 'fjordwide'
     if(category && category !== (extension ? 2 : 1)) return ''
-    const action = extension ? t('Try demo','Prøv demo') : t('Play','Spill')
+    const action = extension ? t('Add to Chrome','Legg til i Chrome') : t('Play','Spill')
+    const actionUrl = extension ? 'https://chromewebstore.google.com/detail/fjordwide-ultrawide-for-y/cdjlmcpjjpecnjgpfeknbcgaohplaole' : 'https://tbsolli.github.io/'+id+'/'
     const repo = extension ? 'fjordwide-extension' : id
     return `<article>
       <div class="art" style="--x:${i%2*100}%;--y:${Math.floor(i/2)*50}%"></div>
@@ -204,7 +205,8 @@ function render(){
         <h2><a href="https://tbsolli.github.io/${id}/">${name}</a></h2>
         <p>${t(enText,noText)}</p>
         <div class="actions">
-          <a class="action" href="https://tbsolli.github.io/${id}/" aria-label="${action} · ${name}">${action} <span aria-hidden="true">↗</span></a>
+          <a class="action" href="${actionUrl}" aria-label="${action} · ${name}">${action} <span aria-hidden="true">↗</span></a>
+          ${extension ? `<a class="source" href="https://tbsolli.github.io/${id}/">${t('Demo','Demo')}</a>` : ''}
           <a class="source" href="https://github.com/tbsolli/${repo}" aria-label="${name} · GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path style="fill:none;stroke:currentColor;stroke-width:2" d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>${t('Source','Kildekode')}</a>
         </div>
       </div>
