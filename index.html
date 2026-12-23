@@ -1,122 +1,182 @@
 <!doctype html>
-<html lang="nb">
+<html lang="en">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mine prosjekter · tbsolli</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects — tbsolli</title>
+<meta name="description" content="Play five browser games by tbsolli or try Fjordwide, a YouTube extension for ultrawide displays.">
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:dark;--accent:#b197ff;--line:#2a293a}
-body{margin:0;background:#0c0c15;color:#faf9ff;font:16px Arial,sans-serif}
-.wrap{width:min(1160px,89%);margin:auto}
-header,.bar,nav,a,button,.logo,.switch,.filters,.links,.tag,.hearts{display:flex;align-items:center}
-header,.bar{justify-content:space-between}
-header{height:76px}
-a,button{font:inherit;font-weight:600;color:inherit;text-decoration:none;gap:9px;cursor:pointer}
-button{background:none;border:none;padding:0}
-svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.logo{font-size:25px;letter-spacing:-1px;font-weight:800;gap:12px}
-.logo svg{width:37px;height:32px;color:var(--accent)}
-nav{gap:32px;font-size:15px;color:#cac8db}
-nav a:first-child,a:hover,button:hover{color:var(--accent)}
-.github,.filters button,.switch,dialog{border:1px solid var(--line);border-radius:10px;background:#151520}
-.github{padding:10px 16px;color:white}
-.hero{position:relative;isolation:isolate;overflow:hidden;border-block:1px solid #252438;display:grid;min-height:clamp(320px,26vw,430px)}
-.hero:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#09091999,transparent 66%),url(hero.png) center 55% / 100% 100% no-repeat}
-.hearts{gap:7px;color:#bd9aff}
-.hearts svg{width:23px;height:21px}
-h1{font-size:clamp(52px,5.55vw,84px);letter-spacing:-.055em;margin:18px 0 12px;font-weight:800;line-height:1.08}
-span.dot{color:var(--accent)}
-p{margin:0;color:#b8b7ca;line-height:1.55}
-.hero p{font-size:clamp(17px,1.45vw,21px);color:#deddec}
-.bar{margin:36px 0 24px}
-.filters{gap:10px}
-.filters button,.switch button{height:42px;padding:0 19px;font-size:15px;color:#c2c1d1}
-.filters button[aria-pressed=true]{background:var(--accent);color:#17112b;border-color:transparent}
-.filters button:hover,.github:hover{border-color:var(--accent)}
-.switch{padding:3px;gap:3px}
-.switch button{padding:0 10px;height:34px;border-radius:7px}
-.switch button[aria-pressed=true]{background:#34294e;color:#bea6ff}
-section{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-article{position:relative;background:#15151f;border:1px solid var(--line);border-radius:17px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
-article:hover{border-color:#726596;transform:translateY(-3px)}
-.art{position:relative;aspect-ratio:2;overflow:hidden}
-.art:before{content:'';position:absolute;inset:0;background-image:url(covers.png);background-position:var(--x) var(--y);background-size:203% 305%}
-.tag{position:absolute;top:14px;left:14px;background:#0a0a16e6;border:1px solid #ffffff24;border-radius:20px;padding:6px 11px;gap:6px;font-size:13px;font-weight:bold}
-.tag svg{width:17px;height:17px;color:#cdb6ff}
-.copy{padding:21px 22px;flex:1;display:flex;flex-direction:column}
-h2{font-size:24px;letter-spacing:-.7px;margin:0 0 9px}
-.copy p{font-size:16px;margin-bottom:22px}
-.links{margin-top:auto;justify-content:space-between;color:var(--accent);font-size:15px}
-.links a:first-child:after{content:'';position:absolute;inset:0}
-.links a:last-child{position:relative;color:#aaa8bc;padding:4px}
-.links a:hover{color:white}
-.list{grid-template-columns:1fr;gap:14px}
-.list article{flex-direction:row}
-.list .art{width:30%;aspect-ratio:auto}
-footer{margin-top:48px!important;padding:26px 0;border-top:1px solid var(--line);color:#aaa8bc}
-dialog{width:min(90%,440px);padding:30px;color:white}
-dialog::backdrop{background:#050511bc}
-dialog button{float:right;font-size:24px}
-dialog a{margin-top:22px;color:var(--accent)}
-@media(max-width:950px){section{grid-template-columns:repeat(2,1fr)}.hero p{max-width:46%}.hero:before{background-size:cover,auto 100%;background-position:center,70% center}}
-@media(max-width:680px){
-header{height:64px}.logo{font-size:21px;gap:7px}.logo svg{width:30px}nav{gap:18px;font-size:14px}nav a:first-child,.github span{display:none}.github{padding:9px}
-.hero{min-height:355px}.hero .wrap{margin-top:35px}.hero:before{background:linear-gradient(#101029 18%,#101029aa 36%,transparent 70%),url(hero.png) 79% bottom/auto 82% no-repeat}
-h1{font-size:10.6vw;margin:12px 0}.hero p{font-size:16px;max-width:75%}
-section{grid-template-columns:1fr}.filters{gap:6px}.filters button{padding:0 10px;height:38px;font-size:14px;gap:6px}.switch button{padding:0 6px;height:30px}.filters svg{display:none}.bar{margin:24px 0 18px}.list .art{width:27%}.list .tag{display:none}.list .copy{padding:13px}.list h2{font-size:20px}.list p{font-size:14px;margin-bottom:8px}
+:root{--ink:#191916;--muted:#595954;--rule:#d3d3c9;--blue:#2545db}
+body{margin:auto;width:min(90%,1240px);background:#f8f8f3;color:var(--ink);font:16px/1.5 Arial,sans-serif}
+button,a{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;text-decoration:none}
+button:hover,a:hover{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+header,.logo,nav,.heading,.filters,.views,.meta,footer{display:flex;align-items:center}
+header,footer,.heading,.meta{justify-content:space-between}
+header{height:82px;border-bottom:1px solid var(--rule)}
+.logo{gap:11px;font-weight:800;font-size:26px;letter-spacing:-1.4px}
+.logo svg{width:34px;color:var(--blue)}
+nav{gap:30px;font-weight:500}
+#lang{border-left:1px solid var(--rule);padding-left:24px}
+.heading{margin:54px 0 32px;align-items:baseline;gap:22px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(60px,6.6vw,96px);letter-spacing:-.074em;line-height:1;font-weight:700}
+.filters{margin-left:auto;gap:25px;color:var(--muted)}
+.filters button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.views{gap:15px;padding-left:22px;border-left:1px solid var(--rule);color:#888882}
+.views button{display:flex}
+.views [aria-pressed=true]{color:var(--blue)}
+svg{width:20px;display:block;fill:currentColor}
+section{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 26px}
+article{position:relative;min-width:0}
+.art{aspect-ratio:1.95;background:url(covers.png) var(--x) var(--y)/203% 305% no-repeat;border-radius:5px}
+.meta,#lang,footer{font:13px/1.45 'Courier New',monospace;letter-spacing:.03em}
+.meta{margin:17px 0 7px;text-transform:uppercase;color:var(--muted)}
+.meta a{position:relative;z-index:1;padding:5px;margin:-5px}
+.meta svg{width:18px}
+h2{font-size:clamp(24px,2.15vw,34px);letter-spacing:-.045em;line-height:1.15}
+h2 a{display:flex;align-items:center;justify-content:space-between}
+h2 a:after{content:'';position:absolute;inset:0}
+h2 svg{width:23px;transition:transform .18s}
+h2 a:hover svg{transform:translate(2px,-2px)}
+p{margin-top:10px;color:var(--muted);max-width:44ch}
+.list{grid-template-columns:1fr;gap:0}
+.list article{display:grid;grid-template-columns:23% 1fr;align-items:center;gap:4%;padding:20px 0;border-top:1px solid var(--rule)}
+.list .meta{margin-top:0}
+.list p{max-width:none}
+footer{margin:60px 0 30px;padding-top:20px;border-top:1px solid var(--rule)}
+dialog{width:min(90%,460px);padding:30px;border:0;background:#f8f8f3;color:inherit}
+dialog::backdrop{background:#16161380}
+dialog button{float:right;font-size:26px;line-height:1}
+@media(max-width:960px){
+section{grid-template-columns:repeat(2,1fr)}
+.heading{flex-wrap:wrap;align-items:center;margin:36px 0 25px}
+h1{width:100%}.filters{margin:0}
+}
+@media(max-width:650px){
+header{height:68px}nav{gap:15px;font-size:14px}#lang{padding-left:12px}
+.logo{font-size:21px;gap:7px}.logo svg{width:26px}
+section{grid-template-columns:1fr;gap:36px}
+.heading{gap:20px}h1{font-size:14vw}
+.filters{gap:16px;font-size:15px}.views{padding:0;border:0;gap:12px}
+h2{font-size:27px}
+.list article{grid-template-columns:25% 1fr;align-items:start}
+.list .art{aspect-ratio:1.2}.list h2{font-size:20px}.list p{font-size:14px}
+.list .meta{font-size:11px}.list h2 svg{width:16px}
 }
 </style>
-<header class="wrap">
+</head>
+<body>
+<header>
 <a class="logo" href="./"><svg viewBox="0 0 11 9" style="fill:currentColor;stroke:none" shape-rendering="crispEdges"><path fill-rule="evenodd" d="M2 0h1v1H2zm6 0h1v1H8zM3 1h1v1H3zm4 0h1v1H7zM2 2h7v1h1v1h1v4h-1V6H9v2H8V7H3v1H2V6H1v2H0V4h1V3h1zm1 2v1h1V4zm4 0v1h1V4zM2 8h2v1H2zm5 0h2v1H7z"/></svg>tbsolli</a>
-<nav><a href="#prosjekter">Prosjekter</a><button onclick="document.querySelector('dialog').showModal()">Om meg</button><a class="github" href="https://github.com/tbsolli" aria-label="GitHub"><span>GitHub</span></a></nav>
+<nav>
+<button id="about">About</button>
+<a href="https://github.com/tbsolli">GitHub</a>
+<button id="lang" lang="nb" aria-label="Bytt til norsk">NO</button>
+</nav>
 </header>
 <main>
-<div class="hero"><div class="wrap"><div class="hearts" aria-hidden="true"></div>
-<h1>Mine prosjekter<span class="dot">.</span></h1>
-<p>Spill og nettleserutvidelser jeg har laget.</p></div></div>
-<div class="wrap" id="prosjekter">
-<div class="bar"><div class="filters"><button aria-pressed="true">Alle</button><button aria-pressed="false">Spill</button><button aria-pressed="false">Utvidelser</button></div>
-<div class="switch"><button aria-label="Rutenett" aria-pressed="true"></button><button aria-label="Liste" aria-pressed="false"></button></div></div>
-<section aria-label="Prosjekter" aria-live="polite"></section>
-</div></main>
-<footer class="wrap">© tbsolli</footer>
-<dialog><button aria-label="Lukk" onclick="this.parentElement.close()">×</button><h2>Hei, jeg er tbsolli!</h2><p>Jeg lager spill for mobil og nettleser. Her finner du alt fra korte runder med hjernetrim til kamper der du må forsvare en hel festning. Jeg har også laget Fjordwide for å få mer ut av YouTube på brede skjermer.</p><a href="https://github.com/tbsolli">Se koden på GitHub ↗</a></dialog>
+<div class="heading">
+<h1>Projects</h1>
+<div class="filters">
+<button aria-pressed="true">All</button>
+<button aria-pressed="false">Games</button>
+<button aria-pressed="false">Extensions</button>
+</div>
+<div class="views">
+<button aria-label="Grid" aria-pressed="true"><svg viewBox="0 0 20 20"><path d="M1 1h8v8H1zM11 1h8v8h-8zM1 11h8v8H1zM11 11h8v8h-8z"/></svg></button>
+<button aria-label="List" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M0 2h20v2H0zM0 9h20v2H0zM0 16h20v2H0z"/></svg></button>
+</div>
+</div>
+<section aria-live="polite"></section>
+</main>
+<footer>© tbsolli <a href="#">Back to top</a></footer>
+<dialog><button>×</button><h2></h2><p></p></dialog>
 <script>
-const paths={
-game:'M8 6h8q4 0 5 6l1 5q0 5-5 1l-2-2H9l-2 2q-5 4-5-1l1-5q1-6 5-6z M6 11h4m-2-2v4m7-1h.1m2-2h.1',
-extension:'M4 4h6a3 3 0 1 1 6 0h4v6a3 3 0 1 1 0 6v4h-6a3 3 0 1 0-6 0H4v-6a3 3 0 1 0 0-6z',
-grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
-list:'M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13',
-arrow:'M5 19 19 5M6 5h13v13',
-code:'m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
-heart:'M2 5h3V2h5v3h4V2h5v3h3v8h-3v3h-3v3h-3v3h-2v-3H8v-3H5v-3H2z',
-git:'M9 22v-4c-4 1-4-2-6-2m12 6v-4q0-1-.8-2c7-1 7-8 4-10q.6-2 0-4l-4 2h-5L5 2q-.6 2 0 4c-3 2-3 9 4.8 10Q9 17 9 18'}
-const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path fill="'+(k==='heart'?'currentColor':'none')+'" d="'+paths[k]+'"/></svg>'
-const $=s=>document.querySelector(s)
-$('.github').insertAdjacentHTML('afterbegin',icon('git'))
-$('.hearts').innerHTML=icon('heart').repeat(3)
-const projects=[
-['Hold the Crown','hold-the-crown','Bygg en festning, kombiner tårn og forsvar kronen mot bølger av fiender.'],
-['Extract or Die','extract-or-die','Samle utstyr og finn veien ut i live. Dør du, mister du byttet.'],
-['Bridge Watch','bridge-war','Styr troppen over broen, skyt deg gjennom fiender og velg de beste portene.'],
-['60 Seconds','60secondsgame','Hvor mange oppgaver klarer du på ett minutt? Test deg i seks ulike spillmoduser.'],
-['Fjordwide','fjordwide','Fyll ultrabrede skjermer med YouTube-video uten å strekke bildet.'],
-['Grave Shift','zombie','Slå sammen zombiegruvearbeidere, spreng stein og skyv edelstener inn i knuserne.']]
-function render(f){
-$('section').innerHTML=projects.map(([title,id,desc],i)=>{
-const ext=id==='fjordwide',repo='https://github.com/tbsolli/'+id+(ext?'-extension':'')
-if(f&&f!==(ext?2:1))return ''
-return `<article><div class="art" style="--x:${i%2*100}%;--y:${Math.floor(i/2)*50}%"><div class="tag">${icon(ext?'extension':'game')}${ext?'Utvidelse':'Spill'}</div></div><div class="copy"><h2>${title}</h2><p>${desc}</p><div class="links">${'<a target="_blank" rel="noopener" href="https://tbsolli.github.io/'+id+'/">'+(ext?'Prøv demo':'Spill nå')+icon('arrow')+'</a>'}<a href="${repo}" aria-label="GitHub for ${title}" target="_blank" rel="noopener" title="GitHub">${icon('code')}</a></div></div></article>`
-}).join('')
+const projects = [
+  ['Hold the Crown','hold-the-crown','Tower defense','Tårnforsvar',
+   'Build a fortress and pair up towers to hold off waves of invaders.',
+   'Bygg en festning og kombiner tårn for å holde fiendene unna.'],
+  ['Extract or Die','extract-or-die','Extraction roguelite','Overlevelsesspill',
+   'Grab what you can and get out alive. Stay too long and you risk losing everything.',
+   'Samle utstyr og kom deg ut i live. Blir du for lenge, kan du miste alt.'],
+  ['Bridge Watch','bridge-war','Arcade shooter','Arkadespill',
+   'Steer your squad through shifting gates to pick up weapons and reinforcements.',
+   'Styr troppen gjennom porter som skifter plass for å få våpen og forsterkninger.'],
+  ['60 Seconds','60secondsgame','Brain training','Hjernetrim',
+   'Pick one of six modes and race the clock. The last five seconds count double.',
+   'Velg én av seks moduser og slå klokka. De siste fem sekundene gir doble poeng.'],
+  ['Fjordwide','fjordwide','Browser extension','Nettleserutvidelse',
+   'Fit YouTube videos to an ultrawide screen without stretching the picture.',
+   'Fyll en ultrabred skjerm med YouTube-video uten å strekke bildet.'],
+  ['Grave Shift','zombie','Mining game','Gruvespill',
+   'Merge zombie miners, blast through rock and bulldoze gems into crushers.',
+   'Slå sammen zombiegruvearbeidere, spreng stein og skyv edelstener inn i knuserne.']
+]
+const $ = selector => document.querySelector(selector)
+const gallery = $('section')
+const filters = document.querySelectorAll('.filters button')
+const views = document.querySelectorAll('.views button')
+let norwegian = location.hash === '#no'
+let category = 0
+const t = (en,no) => norwegian ? no : en
+
+function render(){
+  gallery.innerHTML = projects.map(([name,id,enType,noType,enText,noText],i)=>{
+    const extension = id === 'fjordwide'
+    if(category && category !== (extension ? 2 : 1)) return ''
+    const action = extension ? t('Try demo','Prøv demo') : t('Play','Spill')
+    const repo = extension ? 'fjordwide-extension' : id
+    return `<article>
+      <div class="art" style="--x:${i%2*100}%;--y:${Math.floor(i/2)*50}%"></div>
+      <div>
+        <div class="meta">${t(enType,noType)}
+          <a href="https://github.com/tbsolli/${repo}" aria-label="${name} · GitHub" title="${t('Source code','Kildekode')}">
+            <svg viewBox="0 0 24 24" fill="none"><path style="fill:none;stroke:currentColor;stroke-width:2" d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>
+          </a>
+        </div>
+        <h2><a href="https://tbsolli.github.io/${id}/" target="_blank" rel="noopener" aria-label="${action} · ${name}" title="${action}">
+          ${name}<svg viewBox="0 0 24 24"><path d="M5 4h15v15h-2.5V8.3L5 20.8 3.2 19 15.7 6.5H5z"/></svg>
+        </a></h2>
+        <p>${t(enText,noText)}</p>
+      </div>
+    </article>`
+  }).join('')
 }
-function controls(group,icons,fn){
-const buttons=document.querySelectorAll(group+' button')
-buttons.forEach((b,i)=>{
-if(icons[i])b.insertAdjacentHTML('afterbegin',icon(icons[i]))
-b.onclick=()=>{buttons.forEach(el=>el.setAttribute('aria-pressed',el===b));fn(i)}
-})
+function translate(){
+  document.documentElement.lang = t('en','nb')
+  $('h1').textContent = t('Projects','Prosjekter')
+  document.title = $('h1').textContent + ' — tbsolli'
+  $('#lang').textContent = t('NO','EN')
+  $('#lang').lang = t('nb','en')
+  $('#lang').ariaLabel = t('Bytt til norsk','Switch to English')
+  $('#about').textContent = t('About','Om meg')
+  $('dialog button').ariaLabel = t('Close','Lukk')
+  $('dialog h2').textContent = t('Hi, I’m tbsolli!','Hei, jeg er tbsolli!')
+  $('dialog p').textContent = t('I make games you can play in a browser, from one-minute puzzles to medieval sieges. I also built Fjordwide for watching YouTube on ultrawide monitors.','Jeg lager nettleserspill, fra ett minutts hjernetrim til beleiringer i middelalderen. Jeg har også laget Fjordwide for å se YouTube på ultrabrede skjermer.')
+  $('footer a').textContent = t('Back to top','Til toppen')
+  filters.forEach((b,i)=>b.textContent=t(['All','Games','Extensions'],['Alle','Spill','Utvidelser'])[i])
+  views.forEach((b,i)=>b.ariaLabel=t(['Grid','List'],['Rutenett','Liste'])[i])
+  render()
 }
-controls('.filters',[null,'game','extension'],render)
-controls('.switch',['grid','list'],i=>$('section').classList.toggle('list',!!i))
-render(0)
-</script></html>
+function select(group,change){
+  group.forEach((button,i)=>button.onclick=()=>{
+    group.forEach(b=>b.setAttribute('aria-pressed',b===button))
+    change(i)
+  })
+}
+select(filters,i=>{category=i;render()})
+select(views,i=>gallery.classList.toggle('list',i===1))
+$('#about').onclick=()=>$('dialog').showModal()
+$('dialog button').onclick=()=>$('dialog').close()
+$('footer a').onclick=e=>{e.preventDefault();window.scrollTo(0,0)}
+$('#lang').onclick=()=>{
+  norwegian=!norwegian
+  history.replaceState(null,'',location.pathname+location.search+(norwegian?'#no':''))
+  translate()
+}
+translate()
+</script>
+</body>
+</html>
