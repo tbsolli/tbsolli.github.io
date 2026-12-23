@@ -101,12 +101,12 @@ const projects=[
 ['Bridge Watch','bridge-war','Styr troppen over broen, skyt deg gjennom fiender og velg de beste portene.'],
 ['60 Seconds','60secondsgame','Hvor mange oppgaver klarer du på ett minutt? Test deg i seks ulike spillmoduser.'],
 ['Fjordwide','fjordwide','Fyll ultrabrede skjermer med YouTube-video uten å strekke bildet.'],
-['Zombie','zombie','Et nytt zombiespill på idéstadiet.']]
+['Grave Shift','zombie','Slå sammen zombiegruvearbeidere, spreng stein og skyv edelstener inn i knuserne.']]
 function render(f){
 $('section').innerHTML=projects.map(([title,id,desc],i)=>{
-const ext=id==='fjordwide',soon=id==='zombie',repo='https://github.com/tbsolli/'+id+(ext?'-extension':'')
+const ext=id==='fjordwide',repo='https://github.com/tbsolli/'+id+(ext?'-extension':'')
 if(f&&f!==(ext?2:1))return ''
-return `<article><div class="art" style="--x:${i%2*100}%;--y:${Math.floor(i/2)*50}%"><div class="tag">${icon(ext?'extension':'game')}${ext?'Utvidelse':'Spill'}</div></div><div class="copy"><h2>${title}</h2><p>${desc}</p><div class="links">${soon?'<span>Planlagt</span>':'<a target="_blank" rel="noopener" href="https://tbsolli.github.io/'+id+'/">'+(ext?'Prøv demo':'Spill nå')+icon('arrow')+'</a>'}<a href="${repo}" aria-label="GitHub for ${title}" target="_blank" rel="noopener" title="GitHub">${icon('code')}</a></div></div></article>`
+return `<article><div class="art" style="--x:${i%2*100}%;--y:${Math.floor(i/2)*50}%"><div class="tag">${icon(ext?'extension':'game')}${ext?'Utvidelse':'Spill'}</div></div><div class="copy"><h2>${title}</h2><p>${desc}</p><div class="links">${'<a target="_blank" rel="noopener" href="https://tbsolli.github.io/'+id+'/">'+(ext?'Prøv demo':'Spill nå')+icon('arrow')+'</a>'}<a href="${repo}" aria-label="GitHub for ${title}" target="_blank" rel="noopener" title="GitHub">${icon('code')}</a></div></div></article>`
 }).join('')
 }
 function controls(group,icons,fn){
